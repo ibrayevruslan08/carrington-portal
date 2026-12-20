@@ -25,7 +25,7 @@ function sheet_(name, cols) {
   let sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name); sh.appendRow(cols); sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, cols.length).setFontWeight('bold').setBackground('#2A2C2E').setFontColor('#A8D66A');
+    sh.getRange(1, 1, 1, cols.length).setFontWeight('bold').setBackground('#06214D').setFontColor('#D6B98A');
   }
   return sh;
 }
@@ -85,7 +85,7 @@ function handle_(b) {
   if (b.action === 'setStatus') {
     if (!isAdmin_(b)) return { ok: false, error: 'admin' };
     const sh = sheet_('Units', UNIT_COLS), ex = rows_(sh, UNIT_COLS).find(u => String(u.key) === String(b.key));
-    if (!/^[a-z]{2}:[\w\- ]+$/i.test(String(b.key || '')) || !/^[arsn]$/.test(String(b.status || ''))) return { ok: false, error: 'bad' };
+    if (!/^[a-z0-9]{2,4}:[\w\- ]+$/i.test(String(b.key || '')) || !/^[arsn]$/.test(String(b.status || ''))) return { ok: false, error: 'bad' };
     write_(sh, UNIT_COLS, { key: b.key, status: b.status, note: clean_(b.note), by: 'admin', updated: now }, ex && ex._row);
     return { ok: true, units: statuses_() };
   }
