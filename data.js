@@ -2,7 +2,7 @@
 window.CC = {
   updated: '2026-11-18',
   /* Google Apps Script web-app URL (see backend/SETUP.md). */
-  api: '',
+  api: 'https://script.google.com/macros/s/AKfycbwWeKCNKI1im2r59dzvXHWnqMvk70ChTY3FMzm3AEv0kIAL_hs3d7b47oqxFNzE6HKgRw/exec',
   company: {
     name: 'Carrington Group',
     tag: 'Застройщик Северного Кипра · Luxury Villas & Apartments',
